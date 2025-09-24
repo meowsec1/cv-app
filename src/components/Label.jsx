@@ -1,7 +1,8 @@
-export default function Label({labelValue, value, onChange}) {
-    return (
+export default function Label({ labelValue, value, onChange, name }) {
+  return (
     <div>
-        <label>{labelValue}</label>
-        <input value={value} onChange={onChange}/>
+      <label htmlFor={name}>{labelValue}</label>
+      <input id={name} name={name} value={value} onChange={onChange} />
     </div>
-)}
+  )
+}

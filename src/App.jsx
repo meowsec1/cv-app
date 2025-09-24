@@ -19,6 +19,10 @@ function App() {
     endDate: ''
   });
 
+  const handleChange = (field) => (e) => {
+    setFormData({ ...formData, [field]: e.target.value });
+  }
+
   let formContents;
   if (!isSubmitted) {
     formContents = (
@@ -29,56 +33,66 @@ function App() {
         <Label
           labelValue="Name: "
           value={formData.name}
-          onChange={e => setFormData({ ...formData, name: e.target.value })}
+          onChange={handleChange('name')}
+          name="name"
         />
         <Label
           labelValue="Email: "
           value={formData.email}
-          onChange={e => setFormData({ ...formData, email: e.target.value })}
+          onChange={handleChange('email')}
+          name="email"
         />
         <Label
           labelValue="Phone Number: "
           value={formData.phone}
-          onChange={e => setFormData({ ...formData, phone: e.target.value })}
+          onChange={handleChange('phone')}
+          name="phone"
         />
 
         <h2>Education</h2>
         <Label
           labelValue="School: "
           value={formData.school}
-          onChange={e => setFormData({ ...formData, school: e.target.value })}
+          onChange={handleChange('school')}
+          name="school"
         />
         <Label
           labelValue="Major: "
           value={formData.major}
-          onChange={e => setFormData({ ...formData, major: e.target.value })}
+          onChange={handleChange('major')}
+          name="major"
         />
         <Label
           labelValue="Graduation date: "
           value={formData.graduation}
-          onChange={e => setFormData({ ...formData, graduation: e.target.value })}
+          onChange={handleChange('graduation')}
+          name="graduation"
         />
 
         <h2>Experience</h2>
         <Label
           labelValue="Company: "
           value={formData.company}
-          onChange={e => setFormData({ ...formData, company: e.target.value })}
+          onChange={handleChange('company')}
+          name="company"
         />
         <Label
           labelValue="Position: "
           value={formData.position}
-          onChange={e => setFormData({ ...formData, position: e.target.value })}
+          onChange={handleChange('position')}
+          name="position"
         />
         <Label
           labelValue="Start date: "
           value={formData.startDate}
-          onChange={e => setFormData({ ...formData, startDate: e.target.value })}
+          onChange={handleChange('startDate')}
+          name="startDate"
         />
         <Label
           labelValue="End date: "
           value={formData.endDate}
-          onChange={e => setFormData({ ...formData, endDate: e.target.value })}
+          onChange={handleChange('endDate')}
+          name="endDate"
         />
       </>
     )
@@ -95,26 +109,24 @@ function App() {
         <h2>Education</h2>
         <h3>School: {formData.school}</h3>
         <h3>Major: {formData.major}</h3>
-        <h3>Graduation Date: {formData.graduation}</h3>
+        <h3>Graduation date: {formData.graduation}</h3>
 
         <h2>Experience</h2>
         <h3>Company: {formData.company}</h3>
         <h3>Position: {formData.position}</h3>
-        <h3>Start Date: {formData.startDate}</h3>
-        <h3>End Date: {formData.endDate}</h3>
+        <h3>Start date: {formData.startDate}</h3>
+        <h3>End date: {formData.endDate}</h3>
       </>
     )
   }
 
-
   return (
     <>
       {formContents}
-      {isSubmitted ? (
-        <Button text="Back" onSubmit={() => setIsSubmitted(false)} />
-      ) : (
-        <Button text="Submit" onSubmit={() => setIsSubmitted(true)} />
-      )}
+      <Button
+        text={isSubmitted ? "Back" : "Submit"}
+        onSubmit={() => setIsSubmitted(!isSubmitted)}
+      />
     </>
   )
 }
